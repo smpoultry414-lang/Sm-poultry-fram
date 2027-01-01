@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>খামারের হিসাব</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1f6b4a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#eef2ee;--card:#fff;--ink:#17261f;--mut:#5d6f65;--line:#cfdad2;--g:#1f6b4a;--y:#f2b230;--r:#b3382c}
+.dark{--bg:#101a15;--card:#1a2821;--ink:#e6efe9;--mut:#9db0a5;--line:#31443a;--g:#4fae82;--r:#ef7b6e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;line-height:1.5}
+header{background:#1f6b4a;color:#fff;padding:12px;border-bottom:5px solid var(--y)}h1{margin:0;font-size:1.3em}h2{font-size:1.1em;margin:0 0 8px}
+main{padding:12px;max-width:640px;margin:auto}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px}
+input,select{width:100%}button.on,button.main{background:#1f6b4a;color:#fff}
+section{background:var(--card);border-radius:8px;padding:12px;margin-bottom:10px;overflow-x:auto}
+label{display:block;margin-bottom:8px;color:var(--mut)}table{width:100%;border-collapse:collapse}td{padding:6px 2px;border-bottom:1px solid var(--line)}td+td{text-align:right}
+.x{color:var(--r);padding:2px 8px}small{color:var(--mut)}
+</style></head><body><header><h1 id="farm"></h1><small id="own" style="color:#fff"></small></header><main>
+<nav><select id="batch"></select><button id="add">নতুন ব্যাচ</button></nav><nav id="tabs"></nav><div id="view"></div></main>
+<script>
+const SEED=
+{"batches":[{"id":"bmya8hsne9wxd","name":"ব্যাচ ১","status":"active","createdAt":"2026-12-30","closedAt":null,"startDate":"2026-11-25","chicks":1100,"dead":160,"chickPrice":25,"workerSalary":0,"deaths":[{"date":"2026-12-30","qty":160,"reason":"কারণ জানা নেই","action":"কিছু করিনি","note":""}],"feed":[],"medicine":[],"workers":[],"other":[{"date":"2026-12-17","name":"মেডিসিন পট গুড়া","qty":1,"rate":10000}],"litter":[],"power":[],"rent":[],"sales":[{"date":"2026-12-29","customer":"বাসায়","qty":931,"weight":2292,"rate":143,"paid":327756,"pallas":[{"qty":918,"weight":2252},{"qty":13,"weight":40}]}],"litterSales":[],"medSchedule":[],"notes":[],"gifts":[],"dailyFeed":[{"date":"2026-12-30","name":"স্টাটার","bags":0,"loose":40,"bagKg":50,"note":""},{"date":"2026-12-30","name":"গ্রোয়ার","bags":0,"loose":23,"bagKg":50,"note":""}],"otherSales":{"litter":[],"chicken":[],"bag":[],"feed":[]},"stock":{"log":[{"id":"myacefvpm7q","kind":"in","date":"2026-12-29","name":"গ্রোয়ার","bags":15,"note":""},{"id":"myacgrdrz9h","kind":"in","date":"2026-12-29","name":"স্টাটার","bags":1,"note":""},{"id":"myacmeh6j1c","kind":"out","date":"2026-12-30","name":"গ্রোয়ার","bags":6,"note":"ধরনি গন্জ"},{"id":"myacn5u28w8","kind":"out","date":"2026-12-30","name":"গ্রোয়ার","bags":1,"note":"জোবায়ের"},{"id":"myacnkeot07","kind":"out","date":"2026-12-30","name":"গ্রোয়ার","bags":5,"note":"মতিন স্যার"},{"id":"myacqdp69ku","kind":"in","date":"2026-12-30","name":"গ্রোয়ার","bags":20,"note":""},{"id":"myacqpmajra","kind":"in","date":"2026-12-30","name":"প্রি-স্টাটার","bags":1,"note":""},{"id":"myacqvlhnvx","kind":"in","date":"2026-12-30","name":"ফিনিশার","bags":1,"note":""},{"id":"myacs45a4et","kind":"out","date":"2026-12-30","name":"গ্রোয়ার","bags":3,"note":"ইউসুফ"}]},"projRate":149.8,"feedKgPrice":71,"projFeedRate":71,"feedBagKg":50,"goalMort":5,"goalWt":2500,"goalProfit":100000,"vaccines":{"ranikhet":{"date":"2026-11-30","note":""},"gumboro1":{"date":"2026-12-30","note":""},"gumboro2":{"date":"2026-12-31","note":""}}},{"id":"bmyd3tod2xz5x","name":"ব্যাচ 2","status":"active","createdAt":"2027-01-01","closedAt":null,"startDate":"","chicks":0,"dead":0,"chickPrice":0,"workerSalary":0,"deaths":[],"feed":[],"medicine":[],"workers":[],"other":[],"litter":[],"power":[],"rent":[],"sales":[],"litterSales":[],"medSchedule":[],"notes":[],"gifts":[],"dailyFeed":[],"otherSales":{"litter":[],"chicken":[],"bag":[],"feed":[]},"stock":{"log":[{"id":"myd3tod2ycl","kind":"in","date":"2027-01-01","name":"গ্রোয়ার","bags":20,"note":"ব্যাচ ১ থেকে অবশিষ্ট","carry":true},{"id":"myd3tod2s8a","kind":"in","date":"2027-01-01","name":"স্টাটার","bags":1,"note":"ব্যাচ ১ থেকে অবশিষ্ট","carry":true},{"id":"myd3tod2mnc","kind":"in","date":"2027-01-01","name":"প্রি-স্টাটার","bags":1,"note":"ব্যাচ ১ থেকে অবশিষ্ট","carry":true},{"id":"myd3tod2wye","kind":"in","date":"2027-01-01","name":"ফিনিশার","bags":1,"note":"ব্যাচ ১ থেকে অবশিষ্ট","carry":true}]}}],"activeId":"bmyd3tod2xz5x","lastBackup":1798699134599}
+;
+const KEY='khamar-v1',$=s=>document.querySelector(s),N=v=>+v||0,F=v=>N(v).toLocaleString('bn-BD');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+D=D||SEED;
+const S=()=>D.settings=Object.assign({farm:'আমার খামার',owner:'',phone:'',bagKg:50,feedPrice:71,saleRate:149.8,goalMort:5,goalWt:2500,goalProfit:100000,dark:false,size:16},D.settings);
+const B=()=>D.batches.find(b=>b.id===D.activeId)||D.batches[0];
+const today=()=>new Date().toLocaleDateString('en-CA');
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){$('#own').textContent='সেভ হচ্ছে না, ব্যাকআপ নিন'}}
+let tab='সারাংশ';
+const FORMS={
+'মৃত্যু':['deaths',[['date','তারিখ'],['qty','সংখ্যা'],['reason','কারণ']]],
+'খাবার':['stock',[['date','তারিখ'],['kind','ধরন'],['name','খাবার'],['bags','বস্তা'],['note','নোট']]],
+'দৈনিক':['dailyFeed',[['date','তারিখ'],['name','খাবার'],['bags','বস্তা'],['loose','খোলা কেজি']]],
+'বিক্রি':['sales',[['date','তারিখ'],['customer','ক্রেতা'],['qty','মুরগি'],['weight','মোট ওজন (কেজি)'],['rate','কেজি দর'],['paid','জমা টাকা']]],
+'খরচ':['other',[['date','তারিখ'],['name','খরচের নাম'],['qty','পরিমাণ'],['rate','দর']]]};
+const SET=[['farm','খামারের নাম'],['owner','মালিকের নাম'],['phone','মোবাইল'],['bagKg','বস্তার ওজন (কেজি)'],['feedPrice','ফিডের কেজি দর'],['saleRate','আনুমানিক বিক্রয় দর'],['goalMort','মৃত্যুহারের লক্ষ্য %'],['goalWt','ওজনের লক্ষ্য (গ্রাম)'],['goalProfit','লাভের লক্ষ্য'],['size','লেখার সাইজ (১৪–২২)']];
+const TXT=['farm','owner','phone','reason','name','note','customer','startDate','date'];
+const inp=(k,l,v)=>`<label>${l}<input name="${k}" value="${E(v)}" ${k==='date'||k==='startDate'?'type="date"':TXT.includes(k)?'':'type="number" step="any" min="0"'}></label>`;
+const table=r=>r.length?'<table>'+r.map(x=>'<tr>'+x.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>':'<small>এখনো কিছু নেই। উপরের ফর্মে যোগ করুন।</small>';
+function draw(){
+const s=S(),b=B();document.documentElement.className=s.dark?'dark':'';document.documentElement.style.fontSize=document.body.style.fontSize=Math.min(22,Math.max(14,N(s.size)))+'px';
+$('#farm').textContent=s.farm;$('#own').textContent=[s.owner,s.phone].filter(Boolean).join(', ');
+$('#batch').innerHTML=D.batches.map(x=>`<option value="${E(x.id)}" ${x===b?'selected':''}>${E(x.name)}</option>`).join('');
+$('#tabs').innerHTML=['সারাংশ',...Object.keys(FORMS),'সেটিং'].map(t=>`<button data-tab="${t}" class="${t===tab?'on':''}">${t}</button>`).join('');
+let h='';
+if(tab==='সারাংশ'){
+const dead=b.deaths.reduce((a,x)=>a+N(x.qty),0),sold=b.sales.reduce((a,x)=>a+N(x.qty),0),inc=b.sales.reduce((a,x)=>a+N(x.weight)*N(x.rate),0),paid=b.sales.reduce((a,x)=>a+N(x.paid),0);
+const chick=N(b.chicks)*N(b.chickPrice),oth=b.other.reduce((a,x)=>a+N(x.qty)*N(x.rate),0),st={};
+b.stock.log.forEach(x=>st[x.name]=(st[x.name]||0)+(x.kind==='out'?-1:1)*N(x.bags));
+h=`<section><h2>হিসাব</h2>${table([['বাচ্চা',F(b.chicks)],['মৃত্যু',F(dead)+(b.chicks?` (${F((dead/b.chicks*100).toFixed(1))}%, লক্ষ্য ${F(b.goalMort??s.goalMort)}%)`:'')],['বিক্রি',F(sold)],['বাকি মুরগি',F(b.chicks-dead-sold)],['বিক্রয় টাকা',F(inc)],['পাওনা',F(inc-paid)],['বাচ্চার দাম',F(chick)],['অন্যান্য খরচ',F(oth)],['<b>বিক্রি বাদ লেখা খরচ</b>',`<b>${F(inc-chick-oth)}</b>`]])}<small>খাবারের দাম “খরচ” ট্যাবে না লিখলে এই হিসাবে ধরা হয় না।</small></section>
+<section><h2>খাবারের স্টক (বস্তা)</h2>${table(Object.entries(st).map(([k,v])=>[E(k),F(v)]))}</section>
+<section><h2>ভ্যাকসিন</h2>${table(Object.entries(b.vaccines||{}).map(([k,v])=>[({ranikhet:'রানিক্ষেত',gumboro1:'গামবোরো ১',gumboro2:'গামবোরো ২'})[k]||E(k),E(v.date)]))}</section>
+<section><h2>ব্যাচের তথ্য</h2><form data-f="batch">${inp('name','ব্যাচের নাম',b.name)}${inp('startDate','শুরুর তারিখ',b.startDate)}${inp('chicks','বাচ্চার সংখ্যা',b.chicks)}${inp('chickPrice','প্রতি বাচ্চার দাম',b.chickPrice)}<button class="main">ব্যাচ সেভ করুন</button></form></section>`;
+}else if(tab==='সেটিং'){
+h=`<section><h2>সেটিং</h2><form data-f="set">${SET.map(([k,l])=>inp(k,l,s[k])).join('')}<label><input type="checkbox" name="dark" style="width:auto" ${s.dark?'checked':''}> ডার্ক মোড</label><button class="main">সেটিং সেভ করুন</button></form></section>
+<section><h2>ব্যাকআপ</h2><button id="bk">ব্যাকআপ নামান</button><label>ব্যাকআপ ফাইল থেকে ফেরত আনুন<input type="file" id="rs" accept=".json"></label></section>`;
+}else{
+const [key,f]=FORMS[tab],list=key==='stock'?b.stock.log:b[key];
+h=`<section><h2>${tab} যোগ করুন</h2><form data-f="row">${f.map(([k,l])=>k==='kind'?`<label>${l}<select name="kind"><option value="in">এসেছে</option><option value="out">গেছে</option></select></label>`:inp(k,l,k==='date'?today():'')).join('')}<button class="main">যোগ করুন</button></form></section>
+<section>${table(list.map((x,i)=>[f.map(([k])=>k==='kind'?(x[k]==='out'?'গেছে':'এসেছে'):E(x[k])).filter(v=>v!=='').join(', '),`<button class="x" data-del="${i}" aria-label="মুছুন">✕</button>`]).reverse())}</section>`;
+}
+$('#view').innerHTML=h;
+}
+const rows=()=>{const k=FORMS[tab][0];return k==='stock'?B().stock.log:B()[k]};
+const sync=()=>B().dead=B().deaths.reduce((a,x)=>a+N(x.qty),0);
+document.onclick=e=>{const t=e.target;
+if(t.dataset.tab){tab=t.dataset.tab;draw()}
+if(t.dataset.del!==undefined&&t.textContent==='✕'){if(t.dataset.ok){rows().splice(+t.dataset.del,1);sync();save();draw()}else{t.dataset.ok=1;t.textContent='✕';t.style.background='var(--y)';t.title='আবার চাপুন'}}
+if(t.id==='add'){const s=S(),b=JSON.parse(JSON.stringify(SEED.batches[1]));Object.assign(b,{id:'b'+Date.now(),name:'ব্যাচ '+F(D.batches.length+1),createdAt:today(),stock:{log:[]},feedBagKg:N(s.bagKg),feedKgPrice:N(s.feedPrice),projRate:N(s.saleRate),goalMort:N(s.goalMort),goalWt:N(s.goalWt),goalProfit:N(s.goalProfit)});D.batches.push(b);D.activeId=b.id;tab='সারাংশ';save();draw()}
+if(t.id==='bk'){D.lastBackup=Date.now();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='khamar-backup-'+today()+'.json';a.click()}};
+document.onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));
+for(const k in o)if(!TXT.includes(k)&&k!=='kind'&&k!=='dark')o[k]=N(o[k]);
+if(f.dataset.f==='set'){o.dark=!!o.dark;Object.assign(S(),o)}
+else if(f.dataset.f==='batch')Object.assign(B(),o);
+else{if(tab==='খাবার')o.id='m'+Date.now();if(tab==='দৈনিক')o.bagKg=N(S().bagKg);rows().push(o);sync()}
+save();draw()};
+document.onchange=async e=>{if(e.target.id==='batch'){D.activeId=e.target.value;save();draw()}
+if(e.target.id==='rs'&&e.target.files[0]){try{const j=JSON.parse(await e.target.files[0].text());if(!j.batches?.length||!j.batches.every(b=>b.stock&&b.deaths&&b.sales))throw 0;D=j;save();draw()}catch(x){e.target.insertAdjacentHTML('afterend','<small>এটা সঠিক ব্যাকআপ ফাইল নয়।</small>')}}};
+draw();
+</script><script>if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>
